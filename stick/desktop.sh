@@ -107,8 +107,8 @@ p = Path.home() / ".codex/config.toml"
 p.parent.mkdir(exist_ok=True)
 s = p.read_text() if p.exists() else ""
 head = "[mcp_servers.desktop]\n"
-# The header can have a comment after it. A second table makes the file unreadable for Codex.
-if found := re.search(r"^\[mcp_servers\.desktop\][ \t]*(#.*)?\n", s, re.M):
+# The header can have spaces before it and a comment after it. A second table makes the file unreadable for Codex.
+if found := re.search(r"^[ \t]*\[mcp_servers\.desktop\][ \t]*(#.*)?\n", s, re.M):
     head = found.group()
 else:
     s = s.rstrip("\n") + "\n\n" + head + 'command = "/usr/bin/python3"\n' \
@@ -127,4 +127,4 @@ echo "== $name: desktop checks"
 r 'unshare -Ur true && echo "user namespaces: ok"'
 r 'test -S /tmp/t3os-spaces/ctl.sock && echo "space daemon: ok"'
 r 'bash -lc "claude mcp get desktop"' | grep -E "Status|desktop"
-r 'codex mcp get desktop 2>&1 | grep -E "enabled|approval"; grep -A4 "^\[mcp_servers.desktop\]" ~/.codex/config.toml | grep -q "approval_mode = \"approve\"" && echo "codex desktop MCP: ok"'
+r 'codex mcp get desktop 2>&1 | grep -E "enabled|approval"; grep -A4 "^[[:space:]]*\[mcp_servers.desktop\]" ~/.codex/config.toml | grep -q "approval_mode = \"approve\"" && echo "codex desktop MCP: ok"'

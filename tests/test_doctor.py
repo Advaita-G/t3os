@@ -100,6 +100,7 @@ class DesktopMcpTests(unittest.TestCase):
                 (settings + "enabled = false\n", doctor.FAIL, "disabled in Codex", 1),
                 (settings + "enabled = \n", doctor.FAIL, "Codex cannot read", 1),
                 (settings + settings, doctor.FAIL, "Codex cannot read", 1),
+                (settings.replace("[mcp", "  [mcp"), doctor.OK, "Claude Code and Codex", 1),
                 (settings.replace("default_", "# default_") + '  [mcp_servers.other]\n  default_tools_approval_mode = "approve"\n',
                  doctor.FAIL, "Codex asks", 1),
                 (settings.replace(f'["{script}"]', "[1]"), doctor.FAIL, "Codex must start", 1),

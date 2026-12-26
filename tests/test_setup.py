@@ -363,7 +363,7 @@ tar() { :; }
     def test_codex_keeps_one_desktop_table(self):
         writer = (STICK / "desktop.sh").read_text().split("r 'python3 -' <<'PY'\n", 1)[1].split("\nPY\n", 1)[0]
         old, new = 'command = "/opt/t3os/desktop-mcp/bin/python"\n', 'command = "/usr/bin/python3"\n'
-        for header in ("", "[mcp_servers.desktop]\n", "[mcp_servers.desktop] # desktop\n",
+        for header in ("", "[mcp_servers.desktop]\n", "[mcp_servers.desktop] # desktop\n", "  [mcp_servers.desktop]\n",
                        '[mcp_servers.desktop] # was command = "/opt/t3os/desktop-mcp/bin/python"\n'):
             with self.subTest(header=header), tempfile.TemporaryDirectory() as home:
                 config = Path(home) / ".codex/config.toml"

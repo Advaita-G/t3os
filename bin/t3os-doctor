@@ -777,7 +777,7 @@ def screen_desktop_mcp(box: Box) -> Result:
     except ValueError:
         claude = None
     settings = read(box.home / ".codex/config.toml")
-    codex = re.search(r"^\[mcp_servers\.desktop\][ \t]*(?:#[^\n]*)?\n(.*?)(?=^[ \t]*\[|\Z)", settings, re.M | re.S)
+    codex = re.search(r"^[ \t]*\[mcp_servers\.desktop\][ \t]*(?:#[^\n]*)?\n(.*?)(?=^[ \t]*\[|\Z)", settings, re.M | re.S)
     problems = [] if claude else ["not set up in Claude Code"]
     if not codex:
         problems.append("not set up in Codex")
